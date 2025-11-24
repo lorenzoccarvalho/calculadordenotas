@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Aluno</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<h1>Lançamento de nota</h1>
+
+<form id="formAluno">
+    <label>Nome do Aluno:</label><br>
+    <input type="text" id="nome" required><br><br>
+
+    <label>Matéria:</label><br>
+    <input type="text" id="materia" required><br><br>
+
+    <label>Nota 1:</label><br>
+    <input type="number" id="nota1" step="0.01" required><br><br>
+
+    <label>Nota 2:</label><br>
+    <input type="number" id="nota2" step="0.01" required><br><br>
+
+    <button type="submit">Calcular Média</button>
+</form>
+
+<div id="saida"></div>
+
+<script>
+
+
+function Aluno(nome, materia, nota1, nota2) {
+    this.nome = nome;
+    this.materia = materia;
+    this.nota1 = nota1;
+    this.nota2 = nota2;
+
+    this.calcularMedia = function() {
+        return (this.nota1 + this.nota2) / 2;
+    };
+
+    this.status = function() {
+        return this.calcularMedia() >= 7 ? "Aprovado" : "Reprovado";
+    };
+}
+
+document.getElementById("formAluno").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const materia = document.getElementById("materia").value;
+    const nota1 = parseFloat(document.getElementById("nota1").value);
+    const nota2 = parseFloat(document.getElementById("nota2").value);
+
+    const aluno = new Aluno(nome, materia, nota1, nota2);
+
+    const media = aluno.calcularMedia().toFixed(2);
+    const status = aluno.status();
+
+    document.getElementById("saida").innerHTML = `
+        <h3>Resultado:</h3>
+        <p>Aluno: ${aluno.nome}</p>
+        <p>Matéria: ${aluno.materia}</p>
+        <p>Média Final: ${media}</p>
+        <p>Status: <strong>${status}</strong></p>
+    `;
+});
+
+
+</script>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
